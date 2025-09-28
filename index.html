@@ -1,0 +1,84 @@
+<html>
+<head>
+  <title>Login Validation</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background-image: url("https://images.unsplash.com/photo-1501594907352-04cda38ebc29");
+      background-size: cover;
+      background-position: center;
+    }
+    .form-container {
+      background: #ffffffd9;
+      padding: 20px;
+      border-radius: 6px;
+      text-align: center;
+      width: 300px;
+    }
+    #passportSection {
+      margin-top: 20px;
+      display: none;
+    }
+    button {
+      margin: 5px;
+      padding: 8px 15px;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    #yse { background-color: #28a745; color: white; }
+    #ono { background-color: #dc3545; color: white; }
+  </style>
+  <p id="hit"></p>
+  <script>
+    function validateForm() {
+      let name = document.forms["myForm"]["fname"].value.trim();
+      let age = document.getElementById("id1").value;
+      if (name === "" || age === "") {
+        alert("Name and age cannot be empty");
+        return false;
+      }
+      if (parseInt(age) < 18) {
+        alert("You must be at least 18 years old");
+        return false;
+      }
+      alert("Successfully logged in!");
+      document.getElementById("passportSection").style.display = "block";
+      return false;
+    }
+    function yellow() {
+      document.getElementById("result").innerHTML =
+        "You could go to any country, now!";
+        document.getElementById("hit").innerHTML = 
+        "Thanks for checking in on this project!"
+    }
+    function blue() {
+      document.getElementById("result").innerHTML =
+        "You can't go anywhere on a plane.";
+
+    }
+  </script>
+</head>
+<body>
+  <div class="form-container">
+    <form name="myForm" onsubmit="return validateForm()">
+      <p>
+        Name: <input type="text" name="fname"><br><br>
+        Age: <input id="id1" type="number" min="18"><br><br>
+        <input type="submit" value="Login">
+      </p>
+    </form>
+    <div id="passportSection">
+      <p>Do you have a passport?</p>
+      <button id="yse" onclick="yellow()">Yes!</button>
+      <button id="ono" onclick="blue()">No!</button>
+      <p id="result"></p>
+    </div>
+  </div>
+  <h1>E M M A!!!</h1>
+</html>
